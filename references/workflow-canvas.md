@@ -1,6 +1,6 @@
 # Show an ICM pipeline in a node map
 
-The canvas is a generated view. Each stage contains blue cards for the decisions to complete. The dialog opens with a concrete question for chat. On maps derived from a tutorial, give each question a direct link to the lesson section that teaches the choice. Stage actions, handoff, worked output, evidence and routes are available under Lesson and routes. Agreed answers and reviewed artifacts belong to the run. The map reads them when regenerated.
+The canvas is a generated view. Each stage contains blue cards for the decisions to complete. The dialog opens with a concrete question for chat. Use a short worked example directly beneath the question when it gives the reader enough context to answer in chat. For that view, provide `context`. Put the cue and why it matters in the example. Keep run answers in their own field. Stage actions, handoff, worked output, evidence and routes are available under Lesson and routes. Agreed answers and reviewed artifacts belong to the run. The map reads them when regenerated.
 
 ## Keep reusable questions independent of the run
 
@@ -16,7 +16,7 @@ Create a normal ICM workspace. In its root, add `workflow-map.json` as a catalog
 - `actions`, an ordered array of human-readable actions.
 - Optional `artifact`, with a workspace-relative `href`, a `label` and optional `image: true` for an inline preview.
 - `nodes`, with `in`, `end`, and decision IDs. Each node has `edges`, an array of `[outcome, target]` pairs. Targets are local IDs or `stage-key.node-id`. Optional `answer` is an actual agreed answer or an observed answer when reporting a source replay. Attribute an observed answer explicitly. Optional node `artifact` puts the work beside that decision.
-- `records`, keyed by the decision IDs. Include `title`, optional `prompt`, `how`, optional `example`, optional `lesson` (a workspace-relative tutorial URL including its section anchor), optional workspace-relative `link`, and optional `source` pairs of label and path or URL.
+- `records`, keyed by the decision IDs. Include `title`, optional `prompt`, `how`, optional `example`, optional `context` (visible worked-example subtext that replaces the pop-up stage label and reference controls), optional `lesson` (a workspace-relative tutorial URL including its section anchor), optional workspace-relative `link`, and optional `source` pairs of label and path or URL.
 
 The Markdown above the block is the stage contract. Save agreed answers with the current run. A run-specific contract can be its canonical record. Keep the reusable contract free of answers from individual runs. Keep instructional claims, questions only the absent instructor can answer, and new owner decisions distinguishable.
 
