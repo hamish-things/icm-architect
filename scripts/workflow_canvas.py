@@ -49,18 +49,13 @@ def render(catalog_path):
                 raise ValueError(f"{key}: approved stages require every decision to be answered")
         current = next((key for key in by_key if key not in approved), None)
         current_ids = [key for key in by_key[current]["nodes"] if key in records] if current else []
-        active = next((key for key in current_ids if not answers.get(key, "").strip()), None)
-        past_and_active = {decision for key in approved for decision in by_key[key]["nodes"]} | set(current_ids)
-        if answers.keys() - past_and_active:
+        awaiting_answers = any(not answers.get(key, "").strip() for key in current_ids)
+        visible_ids = {decision for key in approved for decision in by_key[key]["nodes"]} | set(current_ids)
+        if answers.keys() - visible_ids:
             raise ValueError("Locked stages cannot have approved answers")
-        seen_unanswered = False
-        for key in current_ids:
-            if not answers.get(key, "").strip():
-                seen_unanswered = True
-            elif seen_unanswered:
-                raise ValueError("Review answers must follow the decision order")
-        if set(review.get("proposals", {})) - ({active} if active else set()):
-            raise ValueError("Only the active decision may have a proposal")
+        mode = review.get("mode", "auto")
+        if mode not in {"auto", "human"}:
+            raise ValueError("Review mode must be auto or human")
         for group in groups:
             for key, decision in group["nodes"].items():
                 if key in answers:
@@ -75,8 +70,8 @@ def render(catalog_path):
     data = {"title": catalog["title"], "status": catalog["status"],
             "groups": groups, "records": records, "workflows": [workflow]}
     if review is not None:
-        data["review"] = {"approved": approved, "current": current, "active": active,
-                          "proposals": review.get("proposals", {})}
+        data["review"] = {"approved": approved, "current": current, "awaitingAnswers": awaiting_answers,
+                          "mode": mode}
     payload = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
     output = catalog_path.with_suffix(".html")
     output.write_text(TEMPLATE.read_text().replace("__WORKFLOW_DATA__", payload, 1))
