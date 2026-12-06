@@ -45,6 +45,14 @@ Walk backward from the first working action. For each prerequisite, record who s
 
 An input that is already available can pass through preparation after it is checked. If access or a decision is missing, show the request, an authorised alternative if one exists, or an explicit hold. An untested integration remains unverified. During a cold run, start at preparation and log what the test operator received in advance. Test access and setup when they are relevant to the workflow's intended scope.
 
+At the start of any run, identify the tools, workspaces, inputs and permissions required to produce the selected deliverable. Check those dependencies as the first preparation step when they exist. Test the specific capability the stage needs, such as opening the intended project, reading one usable input, or verifying edit access to an authorised draft. A connected account alone establishes sign-in. If the check fails, name the missing dependency, use an allowed fallback if it can produce the requested output, or hold the affected work. Skip tool checks when the workflow can run entirely from the supplied material.
+
+## Run an existing workflow in demo mode
+
+When the owner says “demo mode”, run the current workflow with a plausible fictional brief and fictional inputs. Record the assumptions in the run and use the workflow's existing decisions and checks. Make the actual reviewable deliverable the workflow promises, such as a finished design, editable draft, render or preview. Show the work alongside any choices or checks that affected it. Keep fictional inputs and outputs in the demo run so they do not become reusable workflow rules.
+
+Choose tools based on the deliverable. If the expected handoff is an editable design in a particular tool, verify access to an authorised draft workspace and the ability to create or edit there. If the workflow allows a local preview, use it when that tool is unavailable and label the preview accordingly. Simulate steps such as send, publish or release and label their status as simulated. Demo mode authorises fictional inputs and reviewable draft work. Live external actions require separate authorisation.
+
 ## Check what travels beyond the worked example
 
 Before drafting the reusable contracts, name the range of work they intend to cover. For each proposed requirement, ask what would change if the next case had a different number of outputs, different starting material, or fewer resources. Check the variations that matter for this workflow.
