@@ -13,6 +13,7 @@ main.drag{cursor:grabbing;user-select:none}
 article{position:relative;width:clamp(235px,calc(100vw - 52px),365px);padding:18px;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 3px 10px #151a2110;overflow-wrap:anywhere}
 article:not(:last-child):after{content:"";position:absolute;top:35px;left:100%;width:40px;height:2px;background:var(--line)}
 article:not(:first-child):before{content:"";position:absolute;top:32px;left:-5px;width:7px;height:7px;background:var(--paper);border:1px solid var(--line);border-radius:50%;z-index:1}
+.review-approved{border-color:light-dark(#38704a,#8bdd9e)}.review-approved .stage-check{font-size:20px;line-height:1;color:light-dark(#286338,#8bdd9e);font-weight:750}.review-status{margin:0 0 5px;color:var(--muted);font-size:12px}.review-approved .review-status{display:flex;align-items:center;gap:7px}.item:disabled{opacity:.44;cursor:default}.proposal{margin-top:12px;padding:12px;border-radius:8px;background:color-mix(in srgb,var(--paper),var(--blue) 12%);white-space:pre-line}.locked h2{font-size:17px}
 .active{border-color:var(--blue)}.active .meta{color:var(--blue)}.locked{width:208px;background:var(--field);border-style:dashed;box-shadow:none}
 .meta{display:flex;justify-content:space-between;gap:8px;font-size:12px}h2{margin:4px 0 12px}.bone{display:block;width:72%;height:5px;margin:12px 0;background:var(--line);opacity:.35;border-radius:4px}.bone:last-child{width:45%}
 ul{list-style:none;padding:0;margin:0}li{margin:8px 0}
@@ -37,7 +38,7 @@ header select{max-width:42vw;background:var(--paper);color:var(--muted);border:1
 details>summary{cursor:pointer;color:var(--blue);padding:6px 0}summary:focus-visible{outline:2px solid var(--blue)}#sources:empty{display:none}#sources{margin-top:12px}.meta{flex-wrap:wrap}header>div{min-width:0}dialog{margin:auto}article details{touch-action:pan-y}article{touch-action:pan-y}main{touch-action:auto}article:after,article:before{pointer-events:none}#artifact img{display:block;width:100%;border-radius:6px}#agreed{margin:10px 0}#guide{margin-top:12px}.stage-work{display:block;color:var(--blue);margin:8px 0}.stage-work img{display:block;width:100%;border-radius:6px;margin-bottom:4px}.stage-actions{list-style:disc;margin:8px 0;padding-left:20px;color:var(--muted)}</style></head><body>
 <header><div><small id="status"></small><h1></h1></div><select aria-label="Choose workflow"></select></header>
 <main tabindex="0" aria-label="Scrollable workflow canvas"><div id="rail"></div></main>
-<dialog aria-labelledby="reading-title"><div class="meta"><span id="reading-status"></span><button id="close" autofocus>Close</button></div><h2 id="reading-title"></h2><p id="card-context" hidden></p><a id="lesson" hidden>Read the lesson</a><p id="agreed" hidden></p><div id="artifact" hidden></div><details id="guide"><summary>Lesson and routes</summary><p id="reading-text"></p><div id="stage-context"></div><div id="sources"></div><div class="routes"></div></details></dialog>
+<dialog aria-labelledby="reading-title"><div class="meta"><span id="reading-status"></span><button id="close" autofocus>Close</button></div><h2 id="reading-title"></h2><p id="card-context" hidden></p><a id="lesson" hidden>Read the lesson</a><p id="proposal" class="proposal" hidden></p><p id="agreed" hidden></p><div id="artifact" hidden></div><details id="guide"><summary>Lesson and routes</summary><p id="reading-text"></p><div id="stage-context"></div><div id="sources"></div><div class="routes"></div></details></dialog>
 <script type="application/json" id="workflow-data">__WORKFLOW_DATA__</script>
 <script>
 const q = selector => document.querySelector(selector);
@@ -73,7 +74,16 @@ function locate(group) {
 function answer(group, id) {
   return group.nodes[id].answer?.trim() || '';
 }
+function canInspect(group, id) {
+  const review = model.review;
+  return !review || review.approved.includes(group.key) ||
+    (review.current === group.key && (id === review.active || Boolean(answer(group, id))));
+}
 function inspect(group, id) {
+  if (!canInspect(group, id)) return;
+  const proposal = model.review?.proposals[id];
+  q('#proposal').hidden = !proposal;
+  q('#proposal').textContent = proposal ? 'Recommendation\n' + proposal : '';
   const recordDetails = records[id];
   const contextText = recordDetails?.context?.trim() || '';
   const compact = Boolean(contextText);
@@ -166,6 +176,7 @@ function row(group, id) {
   if(response || !records[id]) body.append(node('span',response || description(group,id),'preview'));
   button.append(mark, body, node('span','›','arrow'));
   button.setAttribute('aria-haspopup','dialog');
+  button.disabled = !canInspect(group, id);
   button.onclick = () => inspect(group, id);
   item.append(button);
   return item;
@@ -198,7 +209,29 @@ function render(w) {
     card.id = 'stage-' + group.key;
     const nextKey = stages[index+1]?.key;
     if (nextKey && Object.values(group.nodes).some(n => n.edges.some(([,to]) => to.startsWith(nextKey+'.')))) card.classList.add('connected');
-    card.append(node('h2',group.title));
+    const review = model.review;
+    if (review) {
+      const approved = review.approved.includes(group.key);
+      const active = review.current === group.key;
+      const status = node('p', approved ? 'Approved' : active ? (review.active ? 'In review' : 'Stage review') : 'Locked', 'review-status');
+      if (approved) {
+        const check = node('span', '✓', 'stage-check');
+        check.setAttribute('aria-hidden', 'true');
+        status.prepend(check);
+        card.classList.add('review-approved');
+      } else {
+        card.classList.add(active ? 'active' : 'locked');
+      }
+      card.append(status, node('h2',group.title));
+      if (!active && !approved) {
+        card.append(node('p', 'Unlocks after ' + stages[index-1].title, 'review-status'));
+        rail.append(card);
+        return;
+      }
+      if (active && !review.active) card.append(node('p', 'Review this stage in chat to continue.', 'review-status'));
+    } else {
+      card.append(node('h2',group.title));
+    }
     const decisions = Object.keys(group.nodes).filter(id => records[id]);
     for (const status of (model.runMode ? [false,true] : [null])) {
       const ids = decisions.filter(id => status === null || Boolean(answer(group,id)) === status);
@@ -254,7 +287,7 @@ if (workflows.length) render(workflows[0]);
 const initial = location.hash.slice(1);
 if (records[initial]) {
   const group = groups.find(candidate => candidate.nodes[initial]);
-  if (group) {
+  if (group && canInspect(group, initial)) {
     locate(group);
     inspect(group, initial);
   }
