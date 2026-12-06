@@ -8,10 +8,16 @@ One job: {the single thing this stage does}.
 - Reference (every run): `references/{stage-specific-guide}.md`
 - Example (optional): `examples/` (one real input and one good output from a run worth matching)
 
+## Prerequisites (when applicable)
+
+| What must be available | How to obtain it and who can supply it | How to check it works | Route if unavailable |
+|---|---|---|---|
+| {Brief, source, permission, asset or tool needed for this stage} | {Earlier preparation step or documented source} | {Small check using the actual input or access} | {Authorised alternative, request, or hold} |
+
 Do NOT load: {anything an eager agent would wrongly pull in: other stages' references, prior runs, the whole `_shared/` folder}.
 
 ## Process
-1. If an input is missing or empty, stop and say which.
+1. Check working inputs and follow the documented route for any missing prerequisite. If no route applies, identify the missing input and hold the affected work.
 2. {Transform, following the reference constraints. A step that is code names its command, run from the workspace root: Run `python _tools/{script}.py {args}`.}
 3. {Hard limits worth restating: length, count, format.}
 
