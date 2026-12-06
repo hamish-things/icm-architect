@@ -1,6 +1,6 @@
 ---
 name: icm-architect
-description: Design a process, idea or body of knowledge into an ICM (Interpretable Context Methodology) workspace, where folder structure is the agent architecture, or restructure an existing folder, repo or vault into one. Use for "make this an ICM", "ICM this", "build me a workspace", "structure this for agents", "map this repo", "audit this folder", "what would a change hit", a second brain, team brain or context map, or turning transcripts and research into material for lectures, scripts or docs.
+description: Design a process, idea or body of knowledge into an ICM (Interpretable Context Methodology) workspace, where folder structure is the agent architecture, or restructure an existing folder, repo or vault into one. Use for "make this an ICM", "ICM this", "build me a workspace", "structure this for agents", "map this repo", "audit this folder", "what would a change hit", a second brain, team brain or context map, turning transcripts and research into material for lectures, scripts or docs, or turning a recorded demonstration into a hands-on tutorial and workflow.
 license: MIT
 ---
 
@@ -34,7 +34,7 @@ Some forms bring their own pipeline (System map; Knowledge bundle from sources).
 
 ### Recorded demonstrations and the workflow canvas
 
-When the source demonstrates work and the expert is unavailable, use [recorded workflows](references/recorded-workflows.md) to recover a production pipeline from one worked case. Write the standalone walkthrough before extracting the map. Test it on a contrasting case and use the first unsupported guess to revise that workflow. Include prerequisite preparation and access checks before the work that depends on them. Before owner review, normally run two fresh cases, one representative and one meaningful variation. Repeat affected checks until operators can act or identify a clear hold without inventing a rule. For an interactive view of stages, decisions and artifacts, keep reusable questions unchanged across cases and save interview answers in the run. For the map, use the optional [workflow canvas](references/workflow-canvas.md).
+When the source demonstrates work and the expert is unavailable, use [recorded workflows](references/recorded-workflows.md) to recover a production pipeline from one worked case. Reconstruct the demonstration, then write a standalone tutorial that teaches someone to make their own result. Derive stage contracts and decisions from the tutorial. Check a fresh reader at a pause in the recording. Test it on a contrasting case and use the first unsupported guess to revise that workflow. Include prerequisite preparation and access checks before the work that depends on them. Before owner review, normally run two fresh cases, one representative and one meaningful variation. Repeat affected checks until operators can act or identify a clear hold without inventing a rule. For an interactive view of stages, decisions and artifacts, keep reusable questions unchanged across cases and save interview answers in the run. For the map, use the optional [workflow canvas](references/workflow-canvas.md).
 
 ## Three primitives
 

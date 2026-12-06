@@ -49,4 +49,4 @@ MIT licensed, like the protocol it serves.
 
 ## Optional extensions
 
-Recover a production pipeline from [recorded demonstrations](references/recorded-workflows.md) and [view its stages and decisions on a canvas](references/workflow-canvas.md).
+When the expert is unavailable, [turn a recorded demonstration into a hands-on tutorial](references/recorded-workflows.md), test it on new work, and [map the decisions it teaches](references/workflow-canvas.md).

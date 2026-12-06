@@ -10,4 +10,4 @@ Name the job, original source, starting material and final observable result. St
 
 **What they handed forward.** Name the draft, answer, asset or other usable result. Show or link it where possible. If the handoff is inferred or the output is unavailable, say what the evidence does establish.
 
-Repeat for each meaningful handoff. Show returns to an earlier stage and keep them visible. End with the actual final artifact or the last observable result and unresolved questions. Present this account before the decision map during interpretation review.
+Repeat for each meaningful handoff. Show returns to an earlier stage and keep them visible. End with the actual final artifact or the last observable result and unresolved questions. Use this account as the source for the learner tutorial and to review uncertain interpretations.

@@ -31,13 +31,13 @@ video{width:100%;aspect-ratio:16/9;display:block;background:#142e3a;border-radiu
 article.with-studies{width:min(650px,calc(100vw - 52px))}.studies{display:grid;grid-template-columns:1fr 1fr;gap:10px}.studies figure{margin:0;min-width:0}.studies figcaption{margin:4px 0;color:var(--muted);font-size:13px}.with-studies>video{max-width:365px}
 
 .routes{display:grid;gap:6px;margin-top:12px}.routes button{text-align:left;padding:6px 0}
-dialog a{display:block;color:var(--blue);margin-top:8px}
+#lesson[hidden]{display:none}dialog a{display:block;color:var(--blue);margin-top:8px}
 article:not(.connected):after{display:none}
 header select{max-width:42vw;background:var(--paper);color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:6px}
 details>summary{cursor:pointer;color:var(--blue);padding:6px 0}summary:focus-visible{outline:2px solid var(--blue)}#sources:empty{display:none}#sources{margin-top:12px}.meta{flex-wrap:wrap}header>div{min-width:0}dialog{margin:auto}article details{touch-action:pan-y}article{touch-action:pan-y}main{touch-action:auto}article:after,article:before{pointer-events:none}#artifact img{display:block;width:100%;border-radius:6px}#agreed{margin:10px 0}#guide{margin-top:12px}.stage-work{display:block;color:var(--blue);margin:8px 0}.stage-work img{display:block;width:100%;border-radius:6px;margin-bottom:4px}.stage-actions{list-style:disc;margin:8px 0;padding-left:20px;color:var(--muted)}</style></head><body>
 <header><div><small id="status"></small><h1></h1></div><select aria-label="Choose workflow"></select></header>
 <main tabindex="0" aria-label="Scrollable workflow canvas"><div id="rail"></div></main>
-<dialog aria-labelledby="reading-title"><div class="meta"><span id="reading-status"></span><button id="close" autofocus>Close</button></div><h2 id="reading-title"></h2><p id="agreed" hidden></p><div id="artifact" hidden></div><details id="guide"><summary>Lesson and routes</summary><p id="reading-text"></p><div id="stage-context"></div><div id="sources"></div><div class="routes"></div></details></dialog>
+<dialog aria-labelledby="reading-title"><div class="meta"><span id="reading-status"></span><button id="close" autofocus>Close</button></div><h2 id="reading-title"></h2><a id="lesson" hidden>Read the lesson</a><p id="agreed" hidden></p><div id="artifact" hidden></div><details id="guide"><summary>Lesson and routes</summary><p id="reading-text"></p><div id="stage-context"></div><div id="sources"></div><div class="routes"></div></details></dialog>
 <script type="application/json" id="workflow-data">__WORKFLOW_DATA__</script>
 <script>
 const q = selector => document.querySelector(selector);
@@ -78,6 +78,10 @@ function inspect(group, id) {
   const recordDetails = records[id];
   const current = group.nodes[id];
   q('#reading-title').textContent = recordDetails?.prompt || label(group, id);
+  const lesson = q('#lesson');
+  lesson.hidden = !recordDetails?.lesson;
+  if (recordDetails?.lesson) lesson.href = recordDetails.lesson;
+  else lesson.removeAttribute('href');
   const response = answer(group, id);
   const agreed = q('#agreed');
   agreed.hidden = !response;
