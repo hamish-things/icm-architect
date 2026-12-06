@@ -13,7 +13,7 @@ main.drag{cursor:grabbing;user-select:none}
 article{position:relative;width:clamp(235px,calc(100vw - 52px),365px);padding:18px;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 3px 10px #151a2110;overflow-wrap:anywhere}
 article:not(:last-child):after{content:"";position:absolute;top:35px;left:100%;width:40px;height:2px;background:var(--line)}
 article:not(:first-child):before{content:"";position:absolute;top:32px;left:-5px;width:7px;height:7px;background:var(--paper);border:1px solid var(--line);border-radius:50%;z-index:1}
-.review-approved{border-color:light-dark(#38704a,#8bdd9e)}.review-approved .stage-check{font-size:20px;line-height:1;color:light-dark(#286338,#8bdd9e);font-weight:750}.review-status{margin:0 0 5px;color:var(--muted);font-size:12px}.review-approved .review-status{display:flex;align-items:center;gap:7px}.review-locked{background:var(--field);border-style:dashed;box-shadow:none}.review-locked .skeleton-card{position:relative;background:color-mix(in srgb,var(--paper),var(--ink) 4%)}.skeleton-card strong,.skeleton-card .mark{visibility:hidden}.skeleton-card::after{content:"";position:absolute;left:37px;top:16px;width:63%;height:7px;border-radius:4px;background:var(--line);opacity:.45}.chat-card .item{cursor:default}.chat-card .item:not(.skeleton-card):hover{background:light-dark(#deedff,#294968)}
+.review-approved{border-color:light-dark(#38704a,#8bdd9e)}.review-approved .stage-check{font-size:20px;line-height:1;color:light-dark(#286338,#8bdd9e);font-weight:750}.review-status{margin:0 0 5px;color:var(--muted);font-size:12px}.review-approved .review-status{display:flex;align-items:center;gap:7px}.review-locked{background:var(--field);border-style:dashed;box-shadow:none;user-select:none;pointer-events:none}.review-locked .outstanding .skeleton-card{background:light-dark(#e6e7e9,#424448)}.skeleton-card strong,.skeleton-card .mark{visibility:hidden}.chat-card .item{cursor:default}.chat-card .item:not(.skeleton-card):hover{background:light-dark(#deedff,#294968)}
 .active{border-color:var(--blue)}.active .meta{color:var(--blue)}.locked{width:208px;background:var(--field);border-style:dashed;box-shadow:none}
 .meta{display:flex;justify-content:space-between;gap:8px;font-size:12px}h2{margin:4px 0 12px}.bone{display:block;width:72%;height:5px;margin:12px 0;background:var(--line);opacity:.35;border-radius:4px}.bone:last-child{width:45%}
 ul{list-style:none;padding:0;margin:0}li{margin:8px 0}
@@ -35,8 +35,11 @@ article.with-studies{width:min(650px,calc(100vw - 52px))}.studies{display:grid;g
 #lesson[hidden],#guide[hidden]{display:none}#card-context{color:var(--muted)}dialog.compact .meta{justify-content:flex-end}dialog a{display:block;color:var(--blue);margin-top:8px}
 article:not(.connected):after{display:none}
 header select{max-width:42vw;background:var(--paper);color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:6px}
+header .mode-toggle{display:flex;align-items:center;flex:none;gap:2px;padding:3px;border:1px solid var(--line);border-radius:8px;background:var(--field)}header .mode-toggle[hidden]{display:none}
+.mode-toggle button{padding:5px 8px;border-radius:5px;white-space:nowrap;color:var(--muted);font-size:12px;line-height:1.5}.mode-toggle button[aria-pressed="true"]{background:var(--blue);color:light-dark(#fff,#1d2c3b);font-weight:700}.mode-toggle button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(max-width:420px){header{padding:10px 12px;gap:10px}.mode-toggle button{padding-inline:6px}}
 details>summary{cursor:pointer;color:var(--blue);padding:6px 0}summary:focus-visible{outline:2px solid var(--blue)}#sources:empty{display:none}#sources{margin-top:12px}.meta{flex-wrap:wrap}header>div{min-width:0}dialog{margin:auto}article details{touch-action:pan-y}article{touch-action:pan-y}main{touch-action:auto}article:after,article:before{pointer-events:none}#artifact img{display:block;width:100%;border-radius:6px}#agreed{margin:10px 0}#guide{margin-top:12px}.stage-work{display:block;color:var(--blue);margin:8px 0}.stage-work img{display:block;width:100%;border-radius:6px;margin-bottom:4px}.stage-actions{list-style:disc;margin:8px 0;padding-left:20px;color:var(--muted)}</style></head><body>
-<header><div><small id="status"></small><h1></h1></div><select aria-label="Choose workflow"></select></header>
+<header><div><small id="status"></small><h1></h1></div><select aria-label="Choose workflow"></select><div class="mode-toggle" role="group" aria-label="Review mode" hidden><button type="button" data-mode="auto" aria-pressed="false">Auto mode</button><button type="button" data-mode="human" aria-pressed="false">Human mode</button></div></header>
 <main tabindex="0" aria-label="Scrollable workflow canvas"><div id="rail"></div></main>
 <dialog aria-labelledby="reading-title"><div class="meta"><span id="reading-status"></span><button id="close" autofocus>Close</button></div><h2 id="reading-title"></h2><p id="card-context" hidden></p><a id="lesson" hidden>Read the lesson</a><p id="agreed" hidden></p><div id="artifact" hidden></div><details id="guide"><summary>Lesson and routes</summary><p id="reading-text"></p><div id="stage-context"></div><div id="sources"></div><div class="routes"></div></details></dialog>
 <script type="application/json" id="workflow-data">__WORKFLOW_DATA__</script>
@@ -248,14 +251,23 @@ function render(w) {
   setPosition(16,16);
 }
 if (model.review) {
-  picker.setAttribute('aria-label','Choose review mode');
-  picker.add(new Option('Auto mode','auto'));
-  picker.add(new Option('Human mode','human'));
+  picker.hidden = true;
+  const toggle = q('.mode-toggle');
+  toggle.hidden = false;
+  const buttons = [...toggle.querySelectorAll('button')];
   const url = new URL(location.href);
   const requested = url.searchParams.get('mode');
-  picker.value = ['auto','human'].includes(requested) ? requested : model.review.mode;
-  picker.onchange = () => {
-    url.searchParams.set('mode', picker.value);
+  let mode = ['auto','human'].includes(requested) ? requested : model.review.mode;
+  const syncButtons = () => buttons.forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+  });
+  syncButtons();
+  toggle.onclick = event => {
+    const next = event.target.closest('button')?.dataset.mode;
+    if (!next || next === mode) return;
+    mode = next;
+    syncButtons();
+    url.searchParams.set('mode', mode);
     history.replaceState(null, '', url);
   };
 } else {
