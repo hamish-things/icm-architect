@@ -32,6 +32,10 @@ Every ICM starts from these ten. They are defaults: when you know what works and
 
 Some forms bring their own pipeline (System map; Knowledge bundle from sources). Their reference says which steps it replaces.
 
+### Recorded demonstrations and the workflow canvas
+
+When the source demonstrates work and the expert is unavailable, use [recorded workflows](references/recorded-workflows.md) to recover a checked production pipeline from one worked case. For an interactive view of stages, decisions and artifacts, use the optional [workflow canvas](references/workflow-canvas.md).
+
 ## Three primitives
 
 Every ICM is built from three things:

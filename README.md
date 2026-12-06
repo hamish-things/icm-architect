@@ -46,3 +46,7 @@ Then ask your agent to "ICM this", "structure this for agents", or "build me a w
 - `scripts/`: optional standard-library Python 3 that a workspace copies into `_tools/`. They check that links and input paths resolve, draw a workspace (or several) as one interactive graph, generate indexes, and check quotes against their sources. An agent without a shell can skip them.
 
 MIT licensed, like the protocol it serves.
+
+## Optional extensions
+
+Recover a production pipeline from [recorded demonstrations](references/recorded-workflows.md) and [view its stages and decisions on a canvas](references/workflow-canvas.md).
