@@ -1,6 +1,6 @@
 # Show an ICM pipeline in a node map
 
-The canvas is a generated view. Each stage card shows its actions, the handoff the next stage receives, and a link to the work it produces, with visible blue decision cards. The dialog opens with a concrete question for chat. Evidence and routes are available below it. Agreed answers and reviewed artifacts belong to the run. The map reads them when regenerated.
+The canvas is a generated view. Each stage contains blue cards for the decisions to complete. The dialog opens with a concrete question for chat. Stage actions, handoff, worked output, evidence and routes are available under Lesson and routes. Agreed answers and reviewed artifacts belong to the run. The map reads them when regenerated.
 
 ## Files
 
