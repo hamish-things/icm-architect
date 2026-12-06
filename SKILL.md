@@ -34,7 +34,7 @@ Some forms bring their own pipeline (System map; Knowledge bundle from sources).
 
 ### Recorded demonstrations and the workflow canvas
 
-When the source demonstrates work and the expert is unavailable, use [recorded workflows](references/recorded-workflows.md) to recover a production pipeline from one worked case. Test it on a contrasting case and use the first unsupported guess to revise that workflow. Include prerequisite preparation and access checks before the work that depends on them. Before owner review, normally run two fresh cases, one representative and one meaningful variation. Repeat affected checks until operators can act or identify a clear hold without inventing a rule. For an interactive view of stages, decisions and artifacts, use the optional [workflow canvas](references/workflow-canvas.md).
+When the source demonstrates work and the expert is unavailable, use [recorded workflows](references/recorded-workflows.md) to recover a production pipeline from one worked case. Write the standalone walkthrough before extracting the map. Test it on a contrasting case and use the first unsupported guess to revise that workflow. Include prerequisite preparation and access checks before the work that depends on them. Before owner review, normally run two fresh cases, one representative and one meaningful variation. Repeat affected checks until operators can act or identify a clear hold without inventing a rule. For an interactive view of stages, decisions and artifacts, use the optional [workflow canvas](references/workflow-canvas.md).
 
 ## Three primitives
 

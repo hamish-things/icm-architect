@@ -17,6 +17,12 @@ Use the questions you would ask the expert as an analytical exercise. What were 
 
 Distinguish what the expert stated, what their actions demonstrate, what you infer, and what remains unknown. A preference, a promised result and an observed result are different. Preserve rejected drafts, skipped steps and rework. If you reconstruct a missing artifact, mark it as reconstructed. When sources disagree, name the consequence of the disagreement and retain the open question. A later production run can settle what its operator wants, but cannot establish what the absent expert meant.
 
+## Write the worked walkthrough before extracting the map
+
+Use the [worked walkthrough template](../assets/templates/worked-walkthrough.md) to turn the chronological trace into a short, standalone account of one run. Open with the task and the starting material. At each meaningful handoff show what the expert had, what they did, and what the next step could use. Link the visible draft or output when it exists. Mark a recreated draft, implied handoff, or unexplained choice at the point where it matters. Keep companion examples identified so the reader can tell where one recorded run ends and the next begins.
+
+Read the result without the transcript or canvas open. Can a reader follow the work as it takes shape and point to the output each proposed stage produces? Put this walkthrough in front of the owner first when reviewing the interpretation. Use it alongside the chronological evidence to extract the actions, decisions and checks. Check that the eventual map reflects the work and the reasoning the source actually supplies.
+
 ## Extract the pipeline
 
 Read the trace a second time for handoffs. Create a stage when it yields an intermediate output the next part of the work can inspect, use or revise. Use the upstream stage contract for inputs, process, outputs and check. Record executable actions even when they are routine. Give a judgment its own decision when a plausible alternative changes the output or the next move. Record the cue, contrasting routes, expected output, failure route and evidence. If the instruction still hides a consequential judgment, split it. If the source ends at taste or missing evidence, say so.
@@ -58,4 +64,4 @@ Apply case or domain findings to the affected workflow's stage contract, prerequ
 | Case and changed condition | First guess and what the operator did | Expected judgment, missing input, example detail or evidence gap | Evidence and change | Retest and remaining scope |
 |---|---|---|---|---|
 
-Deliver a short source-selection rationale, a chronological worked trace, one contract per stage, the open questions and the test record. Show one concrete run with its work visible. When actual production occurs, discuss choices in chat, save agreed answers on disk, and present the resulting artifact for review.
+Deliver a short source-selection rationale, a chronological worked trace, a standalone walkthrough, one contract per stage, the open questions and the test record. Show one concrete run with its work visible. When actual production occurs, discuss choices in chat, save agreed answers on disk, and present the resulting artifact for review.
