@@ -23,8 +23,25 @@ Read the trace a second time for handoffs. Create a stage when it yields an inte
 
 Leave order as observed in the trace. A reusable pipeline may rearrange the handoff, but label that interpretation and show any meaningful return to earlier work. A production stage should be understandable from the work it produces before opening its decision notes.
 
-## Verify and report
+## Check what travels beyond the worked example
 
-Read the originals independently for missed choices when possible. Use a blind pause for a consequential judgment: freeze the before-state and guidance, withhold the instructor's next move and outcome, then ask a fresh reader what they notice, why they would choose a route and what usable action or justified hold follows. Accept other defensible moves. If the reader has seen the answer, call it a walkthrough and record the limit. Use ICM's cold walk to check the full handoff. Keep owner approval and real-world outcomes separate from extraction checks.
+Before drafting the reusable contracts, name the range of work they intend to cover. For each proposed requirement, ask what would change if the next case had a different number of outputs, different starting material, or fewer resources. Check the variations that matter for this workflow.
 
-Deliver a short source-selection rationale, a chronological worked trace, one contract per stage with actions and decisions, an open-questions and checks record, and a generated node map. Show one concrete run with real work visible. When actual production occurs, use chat for the discussion, save the agreed answer on disk, and present the resulting artifact for review.
+- **Required.** State why the handoff fails without it and point to the evidence.
+- **Conditional.** Name the cue that activates it and give a supported route for the other case.
+- **Worked-example detail.** Preserve it in the trace. Keep it as an optional default if useful.
+- **Unknown.** Say which case the source leaves unclear. Find another example, ask someone who knows, or narrow the scope. Label any proposed fallback as an inference.
+
+For example, a copywriting demonstration might compare three draft headlines. Check whether the comparison is essential, whether three is just the demonstrated batch size, and what happens when the operator starts with one usable draft. Keep the demonstrated sequence as evidence while testing the broader rule.
+
+## Verify the extraction on new work
+
+1. **Check the source.** When possible, have a fresh reader look for missed choices in the original. For a consequential judgment, freeze a before-state and give an independent reader the guidance with the instructor's next move withheld. Ask them to notice a cue, choose a route, and name a usable action or a justified hold. Accept defensible alternatives. If they already know the outcome, record a walkthrough.
+2. **Run a contrasting case cold.** Give a fresh operator the extracted workflow and a new brief within its intended scope. Change one important condition from the demonstration, such as the starting artifact or number of deliverables. Ask them to reach an inspectable output and log the **first point they have to guess**, even if they get past it. Keep your expected diagnosis out of their brief. Use ICM's cold walk to check whether the files and handoffs can be followed.
+3. **Diagnose the guess.** Ask whether it was expert judgment the operator is meant to supply, a dependency the brief omitted, a rule copied from the example, or an evidence gap. Name the stage and the missing cue, input, option, or check. Finishing the artifact shows that the operator found a route. It also matters whether that route was available in the extracted guidance.
+4. **Revise and retest.** Trace an extraction gap back to the source, the scope statement, or the stage contract. Compare another example where it could resolve the gap. Update the reusable rule and keep the original observation. Retest the affected path with a fresh operator or a new comparable case. Keep unsupported branches open or narrow the stated scope. Keep owner approval and real-world outcomes separate from extraction checks.
+
+| Case and changed condition | First guess and what the operator did | Expected judgment, missing input, example detail or evidence gap | Evidence and change | Retest and remaining scope |
+|---|---|---|---|---|
+
+Deliver a short source-selection rationale, a chronological worked trace, one contract per stage, the open questions and the test record. Show one concrete run with its work visible. When actual production occurs, discuss choices in chat, save agreed answers on disk, and present the resulting artifact for review.

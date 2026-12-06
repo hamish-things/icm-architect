@@ -34,7 +34,7 @@ Some forms bring their own pipeline (System map; Knowledge bundle from sources).
 
 ### Recorded demonstrations and the workflow canvas
 
-When the source demonstrates work and the expert is unavailable, use [recorded workflows](references/recorded-workflows.md) to recover a checked production pipeline from one worked case. For an interactive view of stages, decisions and artifacts, use the optional [workflow canvas](references/workflow-canvas.md).
+When the source demonstrates work and the expert is unavailable, use [recorded workflows](references/recorded-workflows.md) to recover a production pipeline from one worked case. Test it on a contrasting case and use the first unsupported guess to revise the extraction. For an interactive view of stages, decisions and artifacts, use the optional [workflow canvas](references/workflow-canvas.md).
 
 ## Three primitives
 
