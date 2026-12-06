@@ -2,6 +2,12 @@
 
 The canvas is a generated view. Each stage contains blue cards for the decisions to complete. The dialog opens with a concrete question for chat. Stage actions, handoff, worked output, evidence and routes are available under Lesson and routes. Agreed answers and reviewed artifacts belong to the run. The map reads them when regenerated.
 
+## Keep reusable questions independent of the run
+
+Every reusable card title, question, criterion and route must make sense for a different valid case without rewriting it. During the chat interview, use the current case to explain the choice and ask for the decision. Store that case's scope, assumptions, agreed answers and outputs in its run files. A case view can display those answers beside the reusable question. Worked examples may name products or sources in their own labelled sections.
+
+Before saving a change, substitute an unrelated valid case. If the question needs editing to apply, put the case-specific wording in that run and restore the reusable wording on the card.
+
 ## Files
 
 Create a normal ICM workspace. In its root, add `workflow-map.json` as a catalogue with `title`, `status`, `key`, and ordered relative paths in `stages`. Each path points to a stage's `CONTEXT.md`. In each contract include a fenced `workflow-stage` JSON block with these fields:
