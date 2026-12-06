@@ -1,6 +1,6 @@
 # Show an ICM pipeline in a node map
 
-The canvas is a generated view. Each stage contains blue cards for the decisions to complete. The dialog opens with a concrete question for chat. Use `context` for a short note directly beneath the question. Start with what the answer changes, such as the evidence to collect or the next action. Add a worked example when it makes that connection easier to see. Keep run answers in their own field. Stage actions, handoff, worked output, evidence and routes are available under Lesson and routes. Agreed answers and reviewed artifacts belong to the run. The map reads them when regenerated.
+The canvas is a generated view. Each stage contains blue cards for the decisions to complete. In a reusable map, a card opens a dialog with a concrete question. In a staged run, the map displays the decisions for the whole current stage and the review happens in chat. Use `context` for a short note directly beneath the question. Start with what the answer changes, such as the evidence to collect or the next action. Add a worked example when it makes that connection easier to see. Keep run answers in their own field. Stage actions, handoff, worked output, evidence and routes are available under Lesson and routes. Agreed answers and reviewed artifacts belong to the run. The map reads them when regenerated.
 
 ## Keep reusable questions independent of the run
 
@@ -18,7 +18,22 @@ Create a normal ICM workspace. In its root, add `workflow-map.json` as a catalog
 - `nodes`, with `in`, `end`, and decision IDs. Each node has `edges`, an array of `[outcome, target]` pairs. Targets are local IDs or `stage-key.node-id`. Optional `answer` is an actual agreed answer or an observed answer when reporting a source replay. Attribute an observed answer explicitly. Optional node `artifact` puts the work beside that decision.
 - `records`, keyed by the decision IDs. Include `title`, optional `prompt`, `how`, optional `example`, optional `context` (visible subtext explaining why the answer matters that replaces the pop-up stage label and reference controls), optional `lesson` (a workspace-relative tutorial URL including its section anchor), optional workspace-relative `link`, and optional `source` pairs of label and path or URL.
 
-For a staged run, set optional `review` on the catalogue. `mode` is `auto` (agent brings recommendations) or `human` (owner supplies answers). The mode toggle writes the current preference to the preview URL as `?mode=auto` or `?mode=human`. Record the chosen mode in the run catalogue when continuing that run. `approved` lists the approved stage keys in order. `answers` maps decision IDs to chat-approved answers. Show the current stage's decision cards together and discuss them in chat. Locked stages show full-size grey cards without placeholder text or interaction. Save approvals and answers with the run. When the last prerequisite is met, mark the stage complete and regenerate to unlock the next stage in the same turn. Keep inapplicable tools on the list with the reason they are unnecessary for the run.
+For a staged run, set optional `review` on the catalogue. `mode` is `auto` (agent brings recommendations) or `human` (owner supplies answers). The mode toggle writes the current preference to the preview URL as `?mode=auto` or `?mode=human`. Record the chosen mode in the run catalogue when continuing that run. `approved` lists the completed stage keys in order. `answers` maps decision IDs to agreed answers, observed check results or recorded inapplicable outcomes. For example, after a successful browser check and an inapplicable send-platform check, the first stage can look like this:
+
+```json
+{
+  "review": {
+    "mode": "auto",
+    "approved": ["tool-connections"],
+    "answers": {
+      "T01": "Browser check passed.",
+      "T02": "Sales platform is unnecessary for this simulated run."
+    }
+  }
+}
+```
+
+Use the stage and decision IDs from the workflow. Show the current stage's decision cards together and discuss them in chat. Locked stages show full-size grey cards without placeholder text or interaction. Save approvals and answers with the run. When the last prerequisite is met, mark the stage complete and regenerate to unlock the next stage in the same turn. Keep inapplicable tools on the list with the reason they are unnecessary for the run.
 
 The Markdown above the block is the stage contract. Save agreed answers with the current run. A run-specific contract can be its canonical record. Keep the reusable contract free of answers from individual runs. Keep instructional claims, questions only the absent instructor can answer, and new owner decisions distinguishable.
 
@@ -28,4 +43,4 @@ Generate from the fork root:
 python3 scripts/workflow_canvas.py path/to/workspace/workflow-map.json
 ```
 
-This writes `workflow-map.html` beside the catalogue. Open it at sidebar width, check the stage outputs and outcomes, and link the rendered map. Update the contract or run record before regenerating. Click a blue card, discuss it in chat, record the agreed answer and show the work for review.
+This writes `workflow-map.html` beside the catalogue. Open it at sidebar width, check the stage outputs and outcomes, and link the rendered map. Update the contract or run record before regenerating. In a staged run, discuss the current stage in chat, record its outcomes, and show any work that needs review.

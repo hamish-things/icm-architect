@@ -49,4 +49,4 @@ MIT licensed, like the protocol it serves.
 
 ## Optional extensions
 
-When the expert is unavailable, [turn a recorded demonstration into a hands-on tutorial](references/recorded-workflows.md), test it on new work, and [map the decisions it teaches](references/workflow-canvas.md).
+When the expert is unavailable, [turn a recorded demonstration into a hands-on tutorial](references/recorded-workflows.md), test it on new work, and [map the decisions it teaches](references/workflow-canvas.md). Run an existing workflow in [Auto or Human mode](references/recorded-workflows.md#run-an-existing-workflow-in-demo-mode), beginning with the tool connection check.
