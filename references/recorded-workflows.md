@@ -23,6 +23,12 @@ Read the trace a second time for handoffs. Create a stage when it yields an inte
 
 Leave order as observed in the trace. A reusable pipeline may rearrange the handoff, but label that interpretation and show any meaningful return to earlier work. A production stage should be understandable from the work it produces before opening its decision notes.
 
+## Make preparation part of the workflow
+
+Walk backward from the first working action. For each prerequisite, record who supplies it, how to obtain or confirm it, the smallest check that establishes it is usable, and where to go if that check fails. Put that work before its first consumer. Use a preparation stage when it produces an inspectable handoff, such as a scoped brief, a tested tool setup or a readable evidence pack. Small checks can live inside the first stage that uses them.
+
+An input that is already available can pass through preparation after it is checked. If access or a decision is missing, show the request, an authorised alternative if one exists, or an explicit hold. An untested integration remains unverified. During a cold run, start at preparation and log what the test operator received in advance. Test access and setup when they are relevant to the workflow's intended scope.
+
 ## Check what travels beyond the worked example
 
 Before drafting the reusable contracts, name the range of work they intend to cover. For each proposed requirement, ask what would change if the next case had a different number of outputs, different starting material, or fewer resources. Check the variations that matter for this workflow.
@@ -36,7 +42,9 @@ For example, a copywriting demonstration might compare three draft headlines. Ch
 
 ## Distil, test and refine the particular workflow
 
-The first map is a draft of this workflow. Include the cold run in the initial extraction plan before presenting a workflow as ready for independent use. Keep the draft visible so a reviewer can see what the operator was actually given.
+The first map is an internal draft. As part of normal extraction, plan at least two independent cold cases before presenting the workflow for owner review: a representative case and a meaningful variation within scope. Freeze the inputs and instructions for each reader, including any real prerequisites they can use. Keep prior outputs and expected diagnoses out of their brief. If a run exposes a consequential ambiguity, revise the affected workflow and check that route again with a fresh reader.
+
+Present the workflow with the run outcomes, the fixes and the cases still open. Show an interim draft when the owner asks for it or when their decision or access is needed to run the test. Where only one case is available, say what was exercised and present the remaining scope as open.
 
 Apply case or domain findings to the affected workflow's stage contract, prerequisites, decision cards or review check. Promote a lesson to this shared method only if it changes how an extractor would handle a different kind of workflow. A requirement about a particular audience, source, tool or artifact usually belongs with the workflow that needs it. The portable move is identifying which missing input or condition changed the operator's next action.
 
