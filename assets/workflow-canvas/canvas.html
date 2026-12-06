@@ -34,7 +34,7 @@ article.with-studies{width:min(650px,calc(100vw - 52px))}.studies{display:grid;g
 dialog a{display:block;color:var(--blue);margin-top:8px}
 article:not(.connected):after{display:none}
 header select{max-width:42vw;background:var(--paper);color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:6px}
-details>summary{cursor:pointer;color:var(--blue);padding:6px 0}summary:focus-visible{outline:2px solid var(--blue)}#sources:empty{display:none}#sources{margin-top:12px}.meta{flex-wrap:wrap}header>div{min-width:0}dialog{margin:auto}article details{touch-action:pan-y}article{touch-action:pan-y}main{touch-action:auto}article:after,article:before{pointer-events:none}#artifact img{display:block;width:100%;border-radius:6px}#agreed{margin:10px 0}#guide{margin-top:12px}.stage-work{display:block;color:var(--blue);margin:8px 0}.stage-work img{display:block;width:100%;border-radius:6px;margin-bottom:4px}.stage-actions{margin:8px 0;padding-left:20px;color:var(--muted)}</style></head><body>
+details>summary{cursor:pointer;color:var(--blue);padding:6px 0}summary:focus-visible{outline:2px solid var(--blue)}#sources:empty{display:none}#sources{margin-top:12px}.meta{flex-wrap:wrap}header>div{min-width:0}dialog{margin:auto}article details{touch-action:pan-y}article{touch-action:pan-y}main{touch-action:auto}article:after,article:before{pointer-events:none}#artifact img{display:block;width:100%;border-radius:6px}#agreed{margin:10px 0}#guide{margin-top:12px}.stage-work{display:block;color:var(--blue);margin:8px 0}.stage-work img{display:block;width:100%;border-radius:6px;margin-bottom:4px}.stage-actions{margin:8px 0;padding-left:20px;color:var(--muted)}.stage-handoff{margin:8px 0;color:var(--ink);font-size:14px}</style></head><body>
 <header><div><small id="status"></small><h1></h1></div><select aria-label="Choose workflow"></select></header>
 <main tabindex="0" aria-label="Scrollable workflow canvas"><div id="rail"></div></main>
 <dialog aria-labelledby="reading-title"><div class="meta"><span id="reading-status"></span><button id="close" autofocus>Close</button></div><h2 id="reading-title"></h2><p id="agreed" hidden></p><div id="artifact" hidden></div><details id="guide"><summary>Lesson and routes</summary><p id="reading-text"></p><div id="sources"></div><div class="routes"></div></details></dialog>
@@ -165,6 +165,7 @@ function render(w) {
     const nextKey = stages[index+1]?.key;
     if (nextKey && Object.values(group.nodes).some(n => n.edges.some(([,to]) => to.startsWith(nextKey+'.')))) card.classList.add('connected');
     card.append(node('small','Stage ' + (index+1)),node('h2',group.title));
+    if (group.deliver) card.append(node('p', 'Hands off · ' + group.deliver, 'stage-handoff'));
     if (group.artifact?.href) {
       const work = node('a', group.artifact.label || 'Open stage output', 'stage-work');
       work.href = group.artifact.href;
