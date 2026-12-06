@@ -4,6 +4,8 @@ Use this route when the intended result is a repeatable production workflow and 
 
 ## Choose the evidence
 
+If the workflow scope is unclear, ask the owner, “What do you want to be able to do from start to finish?” Wait for their answer before selecting lessons or building a map. Use their answer to define the starting point, the finished result, and which lessons are relevant.
+
 Define one output and the operator who needs to produce it. Inventory candidate lessons and rank them by what they actually expose. A continuous demonstration with a before-state, revisions, and a visible output is stronger evidence for sequence than an overview that names steps. Prefer attachments when they show what was actually handed off. Consult a prerequisite, follow-up or counterexample only to resolve a named gap. Record which lessons were inspected, their role, and what remains unobserved.
 
 ## Reconstruct the interview from the work
